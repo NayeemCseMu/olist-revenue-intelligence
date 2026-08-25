@@ -1,0 +1,24 @@
+check_name,affected_rows,severity,action,business_implication
+approval_before_purchase,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Approval duration would be impossible.
+customers_duplicate_customer_id,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Customer mapping would be ambiguous.
+delivery_before_purchase,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Delivery duration would be impossible.
+item_order_reconciliation,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Master order item aggregates would not be reliable.
+negative_freight,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Freight burden is invalid.
+negative_or_zero_item_price,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Product-sales value is invalid.
+order_items_duplicate_key,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Item GMV could be duplicated.
+orders_duplicate_order_id,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Order grain would be invalid.
+orphan_order_items,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Items cannot be attributed to orders.
+orphan_payments,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Payments cannot be reconciled.
+orphan_product_references,0,critical,Preserved; investigate source timestamps/records; no silent deletion.,Category sales would be incomplete.
+delivery_after_estimate,7827,info,Preserved; investigate source timestamps/records; no silent deletion.,"These are genuine late-delivery outcomes, not invalid records."
+extreme_item_price_outliers_3iqr,4074,info,Retained; investigate separately in product analysis.,Skewed ticket values can influence means and forecasts.
+null_approved_dates,160,info,Preserved; investigate source timestamps/records; no silent deletion.,Expected for non-completed order states.
+null_delivery_dates,2965,info,Preserved; investigate source timestamps/records; no silent deletion.,Expected for non-delivered order states.
+orders_with_multiple_reviews,547,info,Preserved; investigate source timestamps/records; no silent deletion.,Master table intentionally uses latest answered review.
+carrier_before_approval_negative_shipping,1359,warning,Preserved; investigate source timestamps/records; no silent deletion.,Creates negative shipping_time_days; exclude only from duration aggregates and retain audit flag.
+impossible_delivery_duration_over_365_days,0,warning,Preserved; investigate source timestamps/records; no silent deletion.,May distort delivery averages.
+impossible_shipping_duration_over_365_days,0,warning,Preserved; investigate source timestamps/records; no silent deletion.,May distort shipping averages.
+negative_or_zero_payment,9,warning,Preserved; investigate source timestamps/records; no silent deletion.,Zero values may be edge-case payment records; retain them.
+orphan_reviews,0,warning,Preserved; investigate source timestamps/records; no silent deletion.,Review relationship is incomplete.
+orphan_seller_references,0,warning,Preserved; investigate source timestamps/records; no silent deletion.,Seller operations would be incomplete.
+payment_order_reconciliation_over_0_01,380,warning,Preserved; investigate source timestamps/records; no silent deletion.,Differences may reflect vouchers/rounding; do not interchange payment and GMV.

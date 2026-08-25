@@ -1,0 +1,5 @@
+scenario,projected_gmv,incremental_gmv,assumption
+AOV +5%,16190762.4375,770988.6875,All else equal
+AOV +10%,16961751.125,1541977.375,All else equal
+Order volume +5%,16190762.4375,770988.6875,All else equal
+Freight burden reduction 10%,15419773.75,0.0,All else equal

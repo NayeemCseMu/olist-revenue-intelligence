@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS and editor
+.DS_Store
+.vscode/
+.claude/settings.local.json
+
+# Source data: not redistributed. Download from Kaggle -- see README.
+data/*.csv
+data/*.db
+data/cleaned/
+
+# Large generated marts: rebuild with `python src/optimization.py`
+powerbi/dim_customer.csv
+powerbi/fact_customer_segments.csv
+powerbi/fact_order_items.csv
+powerbi/fact_orders.csv
+outputs/customer_segments.csv
+
+# Figures ARE tracked -- they are the portfolio evidence. Do not ignore them.
+
+# Bulk SQL result dumps: rebuild with `python src/run_sql_analytics.py`
+outputs/sql_results/03_customer_analytics.csv
+outputs/sql_results/04_product_opportunities.csv
+
+# Generated Tableau extract: rebuild with `python src/build_tableau_workbook.py`
+tableau/olist_orders_flat.csv

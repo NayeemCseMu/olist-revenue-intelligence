@@ -1,0 +1,16 @@
+check_name,affected_rows
+approval_before_purchase,0
+carrier_before_approval,1359
+customers_duplicate_customer_id,0
+delivery_after_estimate,7827
+delivery_before_purchase,0
+negative_freight,0
+negative_or_zero_item_price,0
+negative_or_zero_payment,9
+order_items_duplicate_order_item_key,0
+orders_duplicate_order_id,0
+orphan_order_items,0
+orphan_payments,0
+orphan_products,0
+orphan_reviews,0
+orphan_sellers,0
